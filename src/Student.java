@@ -1,15 +1,23 @@
 public class Student extends Person {
     private double gpa;
-    private static final double STIPEND = 3660.00;
+    private static final double STIPEND = 36660.00;
 
     public Student() {
-        this.gpa = gpa;
+        super();
     }
     public Student(String name, String surname, double gpa) {
-        this.id = nexrId ++;
+        super(name, surname);
         this.gpa = gpa;
     }
     public double genGRA( ){
         return gpa;
     }
+    @Override
+    public double getPaymentAmount() {
+        return gpa > 2.67 ? STIPEND : 0;
+    }
+     @Override
+    public String toString() {
+        return "Student: " + super.toString();
+     }
 }
